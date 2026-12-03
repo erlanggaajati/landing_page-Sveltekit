@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	--font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+	--color-brand-cyan: #06b6d4;
+	--color-brand-indigo: #6366f1;
+	--color-brand-violet: #8b5cf6;
+
+	--animate-blob: blob 7s infinite;
+	--animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+	--animate-float: float 4s ease-in-out infinite;
+	--animate-spin-slow: spin 8s linear infinite;
+
+	@keyframes blob {
+		0% {
+			transform: translate(0px, 0px) scale(1);
+		}
+		33% {
+			transform: translate(30px, -50px) scale(1.1);
+		}
+		66% {
+			transform: translate(-20px, 20px) scale(0.9);
+		}
+		100% {
+			transform: translate(0px, 0px) scale(1);
+		}
+	}
+
+	@keyframes float {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-10px);
+		}
+	}
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+	width: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: #f8fafc;
+}
+
+html.dark ::-webkit-scrollbar-track {
+	background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+	background: #cbd5e1;
+	border-radius: 4px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+	background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: #6366f1;
+}
+
+/* Subtle Grid Background Pattern */
+.bg-grid-pattern {
+	background-size: 40px 40px;
+	background-image:
+		linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+
+html.dark .bg-grid-pattern {
+	background-image:
+		linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Animation Delay Helpers */
+.animation-delay-2000 {
+	animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+	animation-delay: 4s;
+}
+
+/* Scroll Reveal Transitions */
+.reveal-hidden {
+	opacity: 0;
+	transition-property: opacity, transform;
+	transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up {
+	transform: translateY(24px);
+}
+
+.reveal-left {
+	transform: translateX(28px);
+}
+
+.reveal-right {
+	transform: translateX(-28px);
+}
+
+.reveal-visible {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
